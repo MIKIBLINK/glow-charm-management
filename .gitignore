@@ -1,0 +1,70 @@
+# Environment and secrets
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+auth.json
+.npmrc
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# PHP and frontend dependencies / generated output
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+
+# Laravel runtime files
+/bootstrap/cache/*.php
+/storage/framework/cache/**
+/storage/framework/sessions/**
+/storage/framework/testing/**
+/storage/framework/views/**
+/storage/logs/**
+/storage/*.key
+
+# Local uploads and storage links
+/storage/app/private/**
+/storage/app/public/**
+!/storage/app/public/.gitignore
+/public/storage
+/public/uploads/**
+/uploads/**
+
+# Local databases, dumps, and backups
+/database/*.sqlite
+/database/*.sqlite-*
+/database/*.db
+/database/*.sql
+/database/backups/
+*.sql
+*.sql.*
+*.dump
+*.mysql
+*.mysqldump
+*.sqlite3
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.bak
+*.backup
+/backups/
+/backup/
+/deployment-backups/
+
+# Local development and test artifacts
+/.phpunit.result.cache
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.vscode/
+/.test
