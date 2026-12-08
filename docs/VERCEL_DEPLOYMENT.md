@@ -6,7 +6,7 @@ This project is Laravel 12.70.1 with PHP `^8.2`, Vite 5, and MySQL. It is a serv
 
 - `Dockerfile.vercel` installs PHP 8.4 with `pdo_mysql`, image, internationalization, ZIP, EXIF, and OPcache extensions; installs Composer production dependencies; runs the Vite build; and serves only `public/` through FrankenPHP.
 - `Caddyfile` routes real files (including the Vite build) as static assets and all other paths to Laravel.
-- `vercel.json` routes the deployment to the Laravel container service.
+- `vercel.json` selects Vercel's Container framework preset. The root `Dockerfile.vercel` builds and runs the Laravel application.
 - Public uploads use a configurable local disk for development and an S3-compatible disk for production. Private payment proofs use a separate private disk and remain behind the admin download route.
 - Sessions and shared Laravel cache use MySQL in production. A new additive migration creates the `cache` and `cache_locks` tables.
 - PHP upload settings and payment proof validation remain below Vercel's request-body limit.
@@ -15,8 +15,9 @@ This project is Laravel 12.70.1 with PHP `^8.2`, Vite 5, and MySQL. It is a serv
 
 1. Commit the intended changes to `main`; this checkout currently reports branch `naga`, so confirm or merge the correct branch before connecting the deployment.
 2. Vercel Hobby cannot connect to repositories owned by GitHub organizations. If `MIKIBLINK` is an organization, use a personal-owned mirror or a Vercel paid team for this repository.
-3. Import the repository and set the project Root Directory to the Laravel repository root. Keep the Vercel framework preset automatic/other; do not set the project to a static Vite output directory.
-4. The Vercel container workflow uses Docker. Build locally with Docker and Vercel CLI if available (`vercel dev` / `vercel build`) before production.
+3. Import the repository and set the project Root Directory to the Laravel repository root (`.`). Set Framework Preset to **Container**. Turn off custom Build Command, Install Command, and Output Directory overrides; do not set `public`, `dist`, or `public/build` as Vercel's output directory.
+4. The Dockerfile installs Node dependencies with `npm ci`, runs `npm run build`, then installs Composer dependencies and serves Laravel through FrankenPHP/Caddy. Confirm a deployment is building the commit that contains `vercel.json` and `Dockerfile.vercel`; older commits will not use this configuration.
+5. Build locally with Docker and Vercel CLI if available (`vercel dev` / `vercel build`) before production.
 
 ## External services to provision
 
