@@ -62,7 +62,8 @@ class CheckoutController extends Controller
             'shipping_address' => 'required_if:fulfillment_type,delivery|nullable|string|max:500',
             'payment_method' => ['required', Rule::in($bankTransferEnabled ? ['cash', 'bank_transfer'] : ['cash'])],
             'payment_reference' => 'nullable|string|max:100',
-            'payment_proof' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:5120',
+            // Leave room for multipart overhead under Vercel's request-body limit.
+            'payment_proof' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:4096',
             'notes' => 'nullable|string|max:1000',
         ]);
 
@@ -73,7 +74,7 @@ class CheckoutController extends Controller
 
         $paymentProofPath = null;
         if ($request->hasFile('payment_proof')) {
-            $paymentProofPath = $request->file('payment_proof')->store('payment_proofs', 'local');
+            $paymentProofPath = $request->file('payment_proof')->store('payment_proofs', 'private');
         }
 
         try {
@@ -98,7 +99,7 @@ class CheckoutController extends Controller
             return redirect()->route('customer.orders.show', $order->id)->with('success', "Order #{$order->order_number} has been placed successfully!");
         } catch (\Exception $e) {
             if ($paymentProofPath) {
-                Storage::disk('local')->delete($paymentProofPath);
+                Storage::disk('private')->delete($paymentProofPath);
             }
             return back()->withInput()->withErrors(['checkout_error' => $e->getMessage()]);
         }

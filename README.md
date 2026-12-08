@@ -21,7 +21,7 @@ npm run build
 
 For local development, run `php artisan serve` and `npm run dev` in separate terminals. The existing Apache/XAMPP setup can also serve the `public` directory when its virtual-host and document-root settings point there.
 
-The checked-in project has no `composer.lock`; resolve dependencies with Composer in the target environment and review the generated lockfile before deployment. PHP must meet the version constraint in `composer.json` (PHP 8.2 or newer). Do not copy production credentials into source control.
+Install the exact PHP dependencies recorded in `composer.lock` with `composer install`. PHP must meet the version constraint in `composer.json` (PHP 8.2 or newer). Do not copy production credentials into source control.
 
 ## First administrator and role walkthrough
 
@@ -60,6 +60,8 @@ The feature tests cover customer role assignment, customer appointment ownership
 - Back up the configured database and uploaded files before applying reviewed migrations.
 - Set `APP_ENV=production`, `APP_DEBUG=false`, the real `APP_URL`, database, session, mail, and filesystem settings outside source control.
 - Ensure `storage` and `bootstrap/cache` are writable by the web process, and serve only Laravel's `public` directory.
-- Build frontend assets with `npm run build`; run `php artisan storage:link` for public service/product/profile images.
-- Keep sensitive payment attachments on Laravel's private local disk. Do not create a public storage link for `storage/app/private`.
+- Build frontend assets with `npm run build`; run `php artisan storage:link` for public service/product/profile images when using local storage.
+- Local payment attachments use the private local disk. Vercel production must use the configured private S3-compatible disk; never expose payment proofs through a public storage link.
 - Review and run additive migrations deliberately; this repository has not been deployed or migrated against a live database.
+
+For Vercel's Laravel container deployment, MySQL, S3-compatible media, environment variables, migration safety, and backup/restore steps, follow [docs/VERCEL_DEPLOYMENT.md](docs/VERCEL_DEPLOYMENT.md).

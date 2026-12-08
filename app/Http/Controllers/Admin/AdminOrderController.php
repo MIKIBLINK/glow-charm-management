@@ -112,8 +112,8 @@ class AdminOrderController extends Controller
     {
         $order = Order::findOrFail($id);
         abort_unless($order->payment_method === 'bank_transfer' && $order->payment_proof_path, 404);
-        abort_unless(Storage::disk('local')->exists($order->payment_proof_path), 404);
+        abort_unless(Storage::disk('private')->exists($order->payment_proof_path), 404);
 
-        return Storage::disk('local')->download($order->payment_proof_path, 'payment-proof-' . $order->order_number);
+        return Storage::disk('private')->download($order->payment_proof_path, 'payment-proof-' . $order->order_number);
     }
 }
